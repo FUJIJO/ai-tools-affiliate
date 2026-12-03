@@ -6,9 +6,14 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 
+const XSERVER_HREF = "https://px.a8.net/svt/ejp?a8mat=4B880V+9SGMWI+CO4+609HU";
+const XSERVER_PIXEL = "https://www14.a8.net/0.gif?a8mat=4B880V+9SGMWI+CO4+609HU";
+
 const CATALOG = {
   "value ai writer": "https://www.value-domain.com/value-aiwriter/",
   catchy: "https://lp.ai-copywriter.jp/",
+  "エックスサーバー": { href: XSERVER_HREF, pixel: XSERVER_PIXEL },
+  xserver: { href: XSERVER_HREF, pixel: XSERVER_PIXEL },
 };
 
 const PATTERN = /\[A8_LINK:([^\]]+)\]/g;
@@ -16,12 +21,16 @@ const PATTERN = /\[A8_LINK:([^\]]+)\]/g;
 export function expandA8Links(markdown) {
   return markdown.replace(PATTERN, (_, rawName) => {
     const name = String(rawName).trim();
-    const href = CATALOG[name.toLowerCase()] ?? "https://www.a8.net/";
+    const entry = CATALOG[name.toLowerCase()] ?? "https://www.a8.net/";
+    const href = typeof entry === "string" ? entry : entry.href;
+    const pixel = typeof entry === "object" && entry.pixel ? entry.pixel : null;
     const escaped = name
       .replaceAll("&", "&amp;")
       .replaceAll("<", "&lt;")
       .replaceAll(">", "&gt;");
-    return `<a href="${href}" data-affiliate="true" rel="nofollow sponsored noopener" target="_blank">${escaped}</a>`;
+    const anchor = `<a href="${href}" data-affiliate="true" rel="nofollow sponsored noopener" target="_blank">${escaped}</a>`;
+    if (!pixel) return anchor;
+    return `${anchor}<img border="0" width="1" height="1" src="${pixel}" alt="">`;
   });
 }
 
