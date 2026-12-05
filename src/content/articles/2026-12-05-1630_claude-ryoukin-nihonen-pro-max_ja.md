@@ -3,6 +3,7 @@ title: "Claudeの料金は日本円でいくら？Free・Pro・Max・Ultraの違
 description: "Claude（クロード）の料金を2026年12月5日に公式で確認。Free・Pro・Max・Ultraの違い、消費税10%込みの日本円の目安、Web契約とiPhone（App Store）課金の差、副業パパに合うプランを整理しました。"
 slug: claude-ryoukin-nihonen-pro-max
 date: 2026-12-05
+updated: 2026-12-05
 keyword: Claude 料金 日本円
 ---
 
@@ -144,4 +145,3 @@ Claudeは作業を速くする道具で、収入を保証するものではあ�
 ブログでAIを活かして副業を始めたい人は、こちらの記事もどうぞ → [AI×ブログ副業の始め方](/ja/articles/ai-fukugyou-blog-hajimekata/)
 
 ---
-
