@@ -4,7 +4,6 @@ import BaseLayout from "../../../layouts/BaseLayout.astro";
 import AffiliateLink from "../../../components/AffiliateLink.astro";
 import {
   getArticlesByLang,
-  getCounterpart,
   getTitle,
   getDescription,
   getDate,
@@ -13,7 +12,6 @@ import {
   getSlug,
   articlePath,
   homePath,
-  buildAlternates,
   type Article,
 } from "../../../lib/articles";
 import { t } from "../../../lib/i18n";
@@ -35,12 +33,6 @@ interface Props {
 const { article } = Astro.props;
 const lang = "ja" as const;
 const { Content } = await render(article);
-const counterpart = await getCounterpart(article);
-const alternates = buildAlternates({
-  lang,
-  currentPath: articlePath(article),
-  counterpartPath: counterpart ? articlePath(counterpart) : undefined,
-});
 const copy = t(lang);
 const date = getDate(article);
 const publishedTime = getDateIso(article);
@@ -55,8 +47,6 @@ const image = new URL(ogDefault.src, site).href;
   description={getDescription(article)}
   type="article"
   publishedTime={publishedTime}
-  switchHref={alternates.switchHref}
-  alternates={alternates}
   jsonLd={articleJsonLd({
     entry: article,
     lang,

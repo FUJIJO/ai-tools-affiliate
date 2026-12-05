@@ -2,6 +2,7 @@
 # Copy new or changed Markdown articles into the Astro content collection.
 # Source: /workspace/affiliate/articles/ (or $ARTICLE_SRC)
 # Destination: src/content/articles/ (filenames are preserved)
+# English files (*_en.md / *_en.mdx) are skipped; the site is Japanese-only.
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -17,11 +18,15 @@ fi
 mkdir -p "$DEST"
 
 if command -v rsync >/dev/null 2>&1; then
-  rsync -a --include='*.md' --include='*.mdx' --exclude='*' "$SRC/" "$DEST/"
+  rsync -a --exclude='*_en.md' --exclude='*_en.mdx' --include='*.md' --include='*.mdx' --exclude='*' "$SRC/" "$DEST/"
 else
   shopt -s nullglob
   for file in "$SRC"/*.md "$SRC"/*.mdx; do
-    dest_file="$DEST/$(basename "$file")"
+    base="$(basename "$file")"
+    if [[ "$base" == *_en.md || "$base" == *_en.mdx ]]; then
+      continue
+    fi
+    dest_file="$DEST/$base"
     if [[ ! -e "$dest_file" ]] || [[ "$file" -nt "$dest_file" ]]; then
       cp "$file" "$dest_file"
     fi

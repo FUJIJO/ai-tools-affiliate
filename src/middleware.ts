@@ -1,5 +1,5 @@
 import { defineMiddleware } from "astro:middleware";
 
-// Manual i18n routing: routes are declared explicitly
-// (`/` for Japanese home, `/ja/articles/` and `/en/articles/` for posts).
+// Routes are declared explicitly: `/` for the Japanese home,
+// `/ja/articles/<slug>/` for posts. There is no English locale.
 export const onRequest = defineMiddleware((_context, next) => next());
