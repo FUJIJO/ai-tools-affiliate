@@ -14,13 +14,12 @@ import { websiteJsonLd } from "../lib/schema";
 const lang = "ja" as const;
 const articles = await getArticlesByLang(lang);
 const copy = t(lang);
-const site = Astro.site ?? new URL("https://ai-tools-affiliate-kappa.vercel.app");
 ---
 
 <BaseLayout
   lang={lang}
   type="website"
-  jsonLd={websiteJsonLd(lang, site)}
+  jsonLd={websiteJsonLd()}
 >
   <section class="wrap hero">
     <h1>{SITE_NAME.ja}</h1>

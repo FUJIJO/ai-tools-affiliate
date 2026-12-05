@@ -8,6 +8,8 @@ import {
   getDescription,
   getDate,
   getDateIso,
+  getModifiedIso,
+  getUpdatedIso,
   formatDate,
   getSlug,
   articlePath,
@@ -18,7 +20,9 @@ import {
 } from "../../../lib/articles";
 import { t } from "../../../lib/i18n";
 import { articleJsonLd } from "../../../lib/schema";
-import ogDefault from "../../../assets/og-default.png";
+import { ogPathFor } from "../../../lib/site-config";
+import AuthorBox from "../../../components/AuthorBox.astro";
+import { AUTHOR_PROFILE } from "../../../data/author";
 
 export async function getStaticPaths() {
   const articles = await getArticlesByLang("ja");
@@ -39,8 +43,7 @@ const copy = t(lang);
 const date = getDate(article);
 const publishedTime = getDateIso(article);
 const site = Astro.site ?? new URL("https://ai-tools-affiliate-kappa.vercel.app");
-const canonical = new URL(articlePath(article), site);
-const image = new URL(ogDefault.src, site).href;
+const updatedIso = getUpdatedIso(article);
 const articles = await getArticlesByLang(lang);
 const related = relatedArticles(article, articles, 4);
 const latest = latestArticles(article, articles, 4);
@@ -52,32 +55,30 @@ const latest = latestArticles(article, articles, 4);
   description={getDescription(article)}
   type="article"
   publishedTime={publishedTime}
-  jsonLd={articleJsonLd({
-    entry: article,
-    lang,
-    canonical,
-    site,
-    image,
-    articlePath: articlePath(article),
-  })}
+  modifiedTime={getModifiedIso(article)}
+  image={ogPathFor(getSlug(article))}
+  jsonLd={articleJsonLd(article)}
 >
   <article class="article-page">
     <nav class="crumbs" aria-label="パンくず">
       <a href={homePath(lang)}>ホーム</a>
-      <span aria-hidden="true"> › </span>
-      <a href={homePath(lang)}>記事</a>
       <span aria-hidden="true"> › </span>
       <span>{getTitle(article)}</span>
     </nav>
     <header>
       <div class="pr-badge"><span>{copy.pr}</span> {copy.prNote}</div>
       <h1>{getTitle(article)}</h1>
-      {date && <time class="meta" datetime={publishedTime ?? date.toISOString()}>{formatDate(date, lang)}</time>}
+      <p class="meta">
+        {date && <time datetime={publishedTime ?? date.toISOString()}>{formatDate(date, lang)}</time>}
+        {updatedIso && <span class="updated"> ／ 最終更新日：<time datetime={updatedIso}>{updatedIso.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1年$2月$3日")}</time></span>}
+        <span class="byline"> ／ 執筆：<a href="/about/">{AUTHOR_PROFILE.name}</a></span>
+      </p>
       {getDescription(article) && <p class="lead">{getDescription(article)}</p>}
     </header>
     <div class="prose">
       <Content components={{ a: AffiliateLink }} />
     </div>
+    <AuthorBox />
     {related.length > 0 && (
       <section class="more-articles" aria-labelledby="related-heading">
         <h2 id="related-heading">関連記事</h2>
