@@ -1,3 +1,4 @@
+import { AUTHOR_PROFILE } from "../data/author";
 import { getCollection, type CollectionEntry } from "astro:content";
 
 export type Lang = "ja" | "en";
@@ -51,8 +52,8 @@ export function getDescription(entry: Article): string {
   return entry.data.meta_description || entry.data.description || "";
 }
 
-export function getAuthor(entry: Article): string {
-  return entry.data.author || "たける";
+export function getAuthor(_entry?: Article): string {
+  return AUTHOR_PROFILE.name;
 }
 
 export function getDate(entry: Article): Date | undefined {
@@ -72,6 +73,18 @@ export function getDateIso(entry: Article): string | undefined {
   const m = String(date.getMonth() + 1).padStart(2, "0");
   const day = String(date.getDate()).padStart(2, "0");
   return `${y}-${m}-${day}`;
+}
+
+/** Frontmatter `updated` (YYYY-MM-DD), if the article has one. */
+export function getUpdatedIso(entry: Article): string | undefined {
+  const u = entry.data.updated as Date | undefined;
+  if (!u || Number.isNaN(u.getTime())) return undefined;
+  return u.toISOString().slice(0, 10);
+}
+
+/** Date used for dateModified: `updated` if present, else the publish date. */
+export function getModifiedIso(entry: Article): string | undefined {
+  return getUpdatedIso(entry) ?? getDateIso(entry);
 }
 
 export function formatDate(date: Date | undefined, _lang: Lang = "ja"): string {
