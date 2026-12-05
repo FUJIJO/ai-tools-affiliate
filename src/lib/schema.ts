@@ -6,15 +6,15 @@ import {
   getTitle,
   homePath,
 } from "./articles";
-import { SITE_NAME_FULL, SITE_PUBLISHER, t } from "./i18n";
+import { SITE_PUBLISHER, t } from "./i18n";
 
 export function websiteJsonLd(lang: Lang, site: URL) {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: SITE_NAME_FULL,
+    name: "AIツール活用ラボ",
     url: new URL(homePath(lang), site).href,
-    inLanguage: lang === "ja" ? "ja-JP" : "en-US",
+    inLanguage: "ja-JP",
     description: t(lang).tagline,
     publisher: {
       "@type": "Organization",
@@ -40,7 +40,7 @@ export function articleJsonLd(opts: {
     "@type": "BlogPosting",
     headline: getTitle(entry),
     description: getDescription(entry),
-    inLanguage: lang === "ja" ? "ja-JP" : "en-US",
+    inLanguage: "ja-JP",
     mainEntityOfPage: canonical.href,
     url: canonical.href,
     image,
@@ -66,7 +66,7 @@ export function articleJsonLd(opts: {
       {
         "@type": "ListItem",
         position: 1,
-        name: lang === "ja" ? "ホーム" : "Home",
+        name: "ホーム",
         item: homepage,
       },
       {

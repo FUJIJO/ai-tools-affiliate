@@ -74,9 +74,9 @@ export function getDateIso(entry: Article): string | undefined {
   return `${y}-${m}-${day}`;
 }
 
-export function formatDate(date: Date | undefined, lang: Lang): string {
+export function formatDate(date: Date | undefined, _lang: Lang = "ja"): string {
   if (!date || Number.isNaN(date.getTime())) return "";
-  return new Intl.DateTimeFormat(lang === "ja" ? "ja-JP" : "en-US", {
+  return new Intl.DateTimeFormat("ja-JP", {
     year: "numeric",
     month: "long",
     day: "numeric",
@@ -84,14 +84,14 @@ export function formatDate(date: Date | undefined, lang: Lang): string {
 }
 
 export function articlePath(entry: Article): string {
-  return `/${getLang(entry)}/articles/${getSlug(entry)}/`;
+  return `/ja/articles/${getSlug(entry)}/`;
 }
 
-export function homePath(lang: Lang): string {
-  return lang === "en" ? "/en/" : "/";
+export function homePath(_lang: Lang = "ja"): string {
+  return "/";
 }
 
-export async function getArticlesByLang(lang: Lang): Promise<Article[]> {
+export async function getArticlesByLang(lang: Lang = "ja"): Promise<Article[]> {
   const all = await getCollection("articles");
   return all
     .filter((entry) => getLang(entry) === lang)
@@ -100,58 +100,4 @@ export async function getArticlesByLang(lang: Lang): Promise<Article[]> {
       const db = getDate(b)?.getTime() ?? 0;
       return db - da;
     });
-}
-
-/**
- * Find the translation in the other language.
- * Preference: translationKey, identical slug, shared date + tags, unique shared date.
- */
-export async function getCounterpart(entry: Article): Promise<Article | undefined> {
-  const other: Lang = getLang(entry) === "ja" ? "en" : "ja";
-  const pool = await getArticlesByLang(other);
-  const key = entry.data.translationKey;
-  if (key) {
-    const byKey = pool.find((item) => item.data.translationKey === key);
-    if (byKey) return byKey;
-  }
-
-  const slug = getSlug(entry);
-  const bySlug = pool.find((item) => getSlug(item) === slug);
-  if (bySlug) return bySlug;
-
-  const dateKey = getDateIso(entry);
-  const tags = new Set(entry.data.tags ?? []);
-  const sameDay = dateKey
-    ? pool.filter((item) => getDateIso(item) === dateKey)
-    : [];
-
-  if (sameDay.length && tags.size) {
-    const tagged = sameDay.filter((item) =>
-      (item.data.tags ?? []).some((tag) => tags.has(tag)),
-    );
-    if (tagged.length === 1) return tagged[0];
-  }
-  if (sameDay.length === 1) return sameDay[0];
-
-  if (tags.size) {
-    const tagged = pool.filter((item) =>
-      (item.data.tags ?? []).some((tag) => tags.has(tag)),
-    );
-    if (tagged.length === 1) return tagged[0];
-  }
-  return undefined;
-}
-
-export function buildAlternates(opts: {
-  lang: Lang;
-  currentPath: string;
-  counterpartPath?: string;
-}): { ja: string; en: string; xDefault: string; switchHref: string } {
-  const { lang, currentPath, counterpartPath } = opts;
-  if (lang === "ja") {
-    const en = counterpartPath ?? homePath("en");
-    return { ja: currentPath, en, xDefault: currentPath, switchHref: en };
-  }
-  const ja = counterpartPath ?? homePath("ja");
-  return { ja, en: currentPath, xDefault: ja, switchHref: ja };
 }
