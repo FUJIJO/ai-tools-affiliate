@@ -107,9 +107,9 @@ Freeより使用量が増え、**Opusを含むより多くのモデル、Researc
 
 当ブログでは、ほかのAIの料金も整理しています。
 
-- 安く始めたい → [ChatGPT GoとGoogle AI Plusの比較記事](/2026-12-04-2030_chatgpt-go-vs-google-ai-plus_ja)
-- Word/Excelの中でAIを使いたい → [Copilotの料金記事](/2026-12-05-1230_copilot-ryoukin-kojin-personal-premium_ja)
-- メモやタスク管理と一緒に使いたい → [Notion AIの料金記事](/2026-12-05-0630_notion-ai-ryoukin-credit-2026_ja)
+- 安く始めたい → [ChatGPT GoとGoogle AI Plusの比較記事](/ja/articles/chatgpt-go-vs-google-ai-plus/)
+- Word/Excelの中でAIを使いたい → [Copilotの料金記事](/ja/articles/copilot-ryoukin-kojin-personal-premium/)
+- メモやタスク管理と一緒に使いたい → [Notion AIの料金記事](/ja/articles/notion-ai-ryoukin-credit-2026/)
 
 僕の考えでは、**「文章の質を重視するならClaude、何でも屋ならChatGPT、Officeの中ならCopilot」**くらいのざっくり分けで十分。全部に課金する必要はなく、無料版で触ってみて「一番手になじむ1つ」にだけ課金するのがズボラ流の節約術です。
 
@@ -141,7 +141,7 @@ Claudeは作業を速くする道具で、収入を保証するものではあ�
 
 👉 [Claudeの料金を公式で確認する](https://claude.com/ja/pricing)
 
-ブログでAIを活かして副業を始めたい人は、こちらの記事もどうぞ → [AI×ブログ副業の始め方](/2026-12-04_ai-fukugyou-blog-hajimekata_ja)
+ブログでAIを活かして副業を始めたい人は、こちらの記事もどうぞ → [AI×ブログ副業の始め方](/ja/articles/ai-fukugyou-blog-hajimekata/)
 
 ---
 

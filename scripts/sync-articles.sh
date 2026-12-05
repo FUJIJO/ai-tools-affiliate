@@ -33,7 +33,8 @@ else
   done
 fi
 
-# Turn [A8_LINK:Name] placeholders into sponsored official links
+# Turn [A8_LINK:Name] placeholders into sponsored official links,
+# then rewrite filename-style internal links to /ja/articles/<slug>/
 if command -v node >/dev/null 2>&1; then
   node "$SCRIPT_DIR/expand-a8-links.mjs" "$DEST"
 fi
