@@ -106,32 +106,7 @@ svg {
   font-size: 0.78rem;
 }
 
-.nav {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
 
-.lang-switch {
-  display: inline-flex;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--paper);
-  overflow: hidden;
-}
-
-.lang-switch a {
-  padding: 0.35rem 0.8rem;
-  text-decoration: none;
-  color: var(--muted);
-  font-size: 0.85rem;
-  font-weight: 600;
-}
-
-.lang-switch a[aria-current="page"] {
-  background: var(--teal);
-  color: #fff;
-}
 
 .hero {
   padding: 3.2rem 0 1.5rem;
