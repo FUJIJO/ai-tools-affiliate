@@ -7,7 +7,6 @@ import {
   getDate,
   formatDate,
   articlePath,
-  homePath,
 } from "../lib/articles";
 import { SITE_NAME, t } from "../lib/i18n";
 import { websiteJsonLd } from "../lib/schema";
@@ -21,8 +20,6 @@ const site = Astro.site ?? new URL("https://ai-tools-affiliate-kappa.vercel.app"
 <BaseLayout
   lang={lang}
   type="website"
-  switchHref={homePath("en")}
-  alternates={{ ja: homePath("ja"), en: homePath("en"), xDefault: homePath("ja") }}
   jsonLd={websiteJsonLd(lang, site)}
 >
   <section class="wrap hero">
