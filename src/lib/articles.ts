@@ -101,3 +101,44 @@ export async function getArticlesByLang(lang: Lang = "ja"): Promise<Article[]> {
       return db - da;
     });
 }
+
+function getTags(entry: Article): string[] {
+  return Array.isArray(entry.data.tags) ? entry.data.tags : [];
+}
+
+function getKeyword(entry: Article): string {
+  const value = (entry.data as { keyword?: unknown }).keyword;
+  return typeof value === "string" ? value.trim() : "";
+}
+
+/** Same tags/keyword first, then other articles by date. Excludes the current article. */
+export function relatedArticles(current: Article, all: Article[], limit = 4): Article[] {
+  const currentSlug = getSlug(current);
+  const others = all.filter((entry) => getSlug(entry) !== currentSlug);
+  const tags = new Set(getTags(current).map((tag) => tag.toLowerCase()));
+  const keyword = getKeyword(current).toLowerCase();
+
+  const score = (entry: Article): number => {
+    let n = 0;
+    for (const tag of getTags(entry)) {
+      if (tags.has(tag.toLowerCase())) n += 2;
+    }
+    const otherKeyword = getKeyword(entry).toLowerCase();
+    if (keyword && otherKeyword && otherKeyword === keyword) n += 2;
+    return n;
+  };
+
+  const ranked = [...others].sort((a, b) => {
+    const diff = score(b) - score(a);
+    if (diff !== 0) return diff;
+    return (getDate(b)?.getTime() ?? 0) - (getDate(a)?.getTime() ?? 0);
+  });
+  return ranked.slice(0, limit);
+}
+
+/** Newest articles, excluding the current one. */
+export function latestArticles(current: Article, all: Article[], limit = 4): Article[] {
+  const currentSlug = getSlug(current);
+  return all.filter((entry) => getSlug(entry) !== currentSlug).slice(0, limit);
+}
+

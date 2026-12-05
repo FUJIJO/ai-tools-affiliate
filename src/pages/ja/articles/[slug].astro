@@ -12,6 +12,8 @@ import {
   getSlug,
   articlePath,
   homePath,
+  relatedArticles,
+  latestArticles,
   type Article,
 } from "../../../lib/articles";
 import { t } from "../../../lib/i18n";
@@ -39,6 +41,9 @@ const publishedTime = getDateIso(article);
 const site = Astro.site ?? new URL("https://ai-tools-affiliate-kappa.vercel.app");
 const canonical = new URL(articlePath(article), site);
 const image = new URL(ogDefault.src, site).href;
+const articles = await getArticlesByLang(lang);
+const related = relatedArticles(article, articles, 4);
+const latest = latestArticles(article, articles, 4);
 ---
 
 <BaseLayout
@@ -57,6 +62,13 @@ const image = new URL(ogDefault.src, site).href;
   })}
 >
   <article class="article-page">
+    <nav class="crumbs" aria-label="パンくず">
+      <a href={homePath(lang)}>ホーム</a>
+      <span aria-hidden="true"> › </span>
+      <a href={homePath(lang)}>記事</a>
+      <span aria-hidden="true"> › </span>
+      <span>{getTitle(article)}</span>
+    </nav>
     <header>
       <div class="pr-badge"><span>{copy.pr}</span> {copy.prNote}</div>
       <h1>{getTitle(article)}</h1>
@@ -66,6 +78,40 @@ const image = new URL(ogDefault.src, site).href;
     <div class="prose">
       <Content components={{ a: AffiliateLink }} />
     </div>
+    {related.length > 0 && (
+      <section class="more-articles" aria-labelledby="related-heading">
+        <h2 id="related-heading">関連記事</h2>
+        <ul>
+          {related.map((entry) => (
+            <li>
+              <a href={articlePath(entry)}>{getTitle(entry)}</a>
+              {getDate(entry) && (
+                <time datetime={getDateIso(entry) ?? getDate(entry)!.toISOString()}>
+                  {formatDate(getDate(entry), lang)}
+                </time>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+    {latest.length > 0 && (
+      <section class="more-articles" aria-labelledby="latest-heading">
+        <h2 id="latest-heading">新着記事</h2>
+        <ul>
+          {latest.map((entry) => (
+            <li>
+              <a href={articlePath(entry)}>{getTitle(entry)}</a>
+              {getDate(entry) && (
+                <time datetime={getDateIso(entry) ?? getDate(entry)!.toISOString()}>
+                  {formatDate(getDate(entry), lang)}
+                </time>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
     <a class="back-link" href={homePath(lang)}>{copy.back}</a>
   </article>
 </BaseLayout>

@@ -72,6 +72,12 @@ export function articleJsonLd(opts: {
       {
         "@type": "ListItem",
         position: 2,
+        name: "記事",
+        item: homepage,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
         name: getTitle(entry),
         item: new URL(articlePath, site).href,
       },
