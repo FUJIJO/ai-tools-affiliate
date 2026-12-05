@@ -4,7 +4,8 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { SITE_NAME, SITE_NAME_FULL, SITE_PUBLISHER, t } from "../lib/i18n";
 import type { Lang } from "../lib/articles";
-import ogDefault from "../assets/og-default.png";
+import { AUTHOR_PROFILE } from "../data/author";
+import { DEFAULT_OG_PATH, TWITTER_SITE } from "../lib/site-config";
 
 interface Props {
   lang?: Lang;
@@ -12,6 +13,8 @@ interface Props {
   description?: string;
   type?: "website" | "article";
   publishedTime?: string;
+  modifiedTime?: string;
+  image?: string;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
@@ -21,6 +24,8 @@ const {
   description,
   type = "website",
   publishedTime,
+  modifiedTime,
+  image,
   jsonLd,
 } = Astro.props;
 
@@ -29,7 +34,8 @@ const pageTitle = title ? `${title} | ${SITE_NAME.ja}` : SITE_NAME_FULL;
 const pageDescription = description || copy.tagline;
 const site = Astro.site ?? new URL("https://ai-tools-affiliate-kappa.vercel.app");
 const canonical = new URL(Astro.url.pathname, site);
-const ogImageUrl = new URL(ogDefault.src, site).href;
+const ogImageUrl = new URL(image ?? DEFAULT_OG_PATH, site).href;
+const ldJson = jsonLd ? JSON.stringify(jsonLd).replace(/</g, "\\u003c") : undefined;
 ---
 
 <!doctype html>
@@ -39,7 +45,7 @@ const ogImageUrl = new URL(ogDefault.src, site).href;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
-    <meta name="author" content={SITE_PUBLISHER} />
+    <meta name="author" content={AUTHOR_PROFILE.name} />
     <meta name="generator" content={Astro.generator} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -50,18 +56,19 @@ const ogImageUrl = new URL(ogDefault.src, site).href;
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content="ja_JP" />
     <meta property="og:image" content={ogImageUrl} />
-    <meta property="og:image:width" content={String(ogDefault.width)} />
-    <meta property="og:image:height" content={String(ogDefault.height)} />
-    <meta property="og:image:alt" content={SITE_NAME_FULL} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title ?? SITE_NAME_FULL} />
     {publishedTime && <meta property="article:published_time" content={publishedTime} />}
+    {modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content={TWITTER_SITE} />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={pageDescription} />
     <meta name="twitter:image" content={ogImageUrl} />
     <meta name="robots" content="index,follow" />
-    {jsonLd && (
-      <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-    )}
+    {ldJson && <script type="application/ld+json" set:html={ldJson} />}
   </head>
   <body>
     <Header />
