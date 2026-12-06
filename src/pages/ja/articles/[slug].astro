@@ -74,6 +74,7 @@ const latest = latestArticles(article, articles, 4);
         <span class="byline"> ／ 執筆：<a href="/about/">{AUTHOR_PROFILE.name}</a></span>
       </p>
       {getDescription(article) && <p class="lead">{getDescription(article)}</p>}
+      <img class="article-hero" src={ogPathFor(getSlug(article))} alt={getTitle(article)} width="1200" height="630" loading="eager" decoding="async" fetchpriority="high" />
     </header>
     <div class="prose">
       <Content components={{ a: AffiliateLink }} />
