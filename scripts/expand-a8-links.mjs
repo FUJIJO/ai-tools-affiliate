@@ -23,6 +23,14 @@ const CATALOG = {
   },
   "エックスサーバー": { href: XSERVER_HREF, pixel: XSERVER_PIXEL },
   xserver: { href: XSERVER_HREF, pixel: XSERVER_PIXEL },
+  "ココナラ": {
+    href: "https://px.a8.net/svt/ejp?a8mat=4BILSW+3L731U+2PEO+NTJWY",
+    pixel: "https://www15.a8.net/0.gif?a8mat=4BILSW+3L731U+2PEO+NTJWY",
+  },
+  coconala: {
+    href: "https://px.a8.net/svt/ejp?a8mat=4BILSW+3L731U+2PEO+NTJWY",
+    pixel: "https://www15.a8.net/0.gif?a8mat=4BILSW+3L731U+2PEO+NTJWY",
+  },
 };
 
 const PATTERN = /\[A8_LINK:([^\]]+)\]/g;

@@ -133,6 +133,8 @@ Canvaには、プロ・ビジネスに追加できる「AIパス」というオ�
 - Canvaのプレゼンテンプレートで、副業の提案資料や家計の共有資料を作る
 - スライド特化のAIツールと比べたい人は[AIスライド作成ツールのおすすめ](/ja/articles/ai-slide-sakusei-tool-osusume/)も参考に
 
+この3つで作れるアイキャッチ・バナー・図解・資料は、そのまま小さな副業メニューにもなります。どんな出品がいくらくらいで売られているかは、スキルマーケットの<a href="https://px.a8.net/svt/ejp?a8mat=4BILSW+3L731U+2PEO+NTJWY" data-affiliate="true" rel="nofollow sponsored noopener" target="_blank">ココナラ</a><img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=4BILSW+3L731U+2PEO+NTJWY" alt="">で「バナー作成」「アイキャッチ」などと検索すると相場がつかめます。出品のルールや手数料は、ココナラの公式ページで確認してください。
+
 ## メリット・デメリット
 
 **メリット**
