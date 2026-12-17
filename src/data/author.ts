@@ -12,18 +12,18 @@ export const AUTHOR_PROFILE = {
   name: "たける｜ズボラパパのマネーハック術",
   shortName: "たける",
   role: "運営者・執筆者",
+  avatar: "/images/author-avatar.jpg",
   x: { handle: "takeru_invest", url: "https://x.com/takeru_invest" },
   youtube: [
-    { name: "Jogift", url: null as string | null },
-    { name: "【切り抜き】マネーハック速報", url: null as string | null },
+    { name: "【切り抜き】マネーハック速報", url: "https://www.youtube.com/channel/UCt2vbFXk_vCdMCfkoEmYzDw" },
   ],
   contact: {
     label: "X（旧Twitter）のDM",
     url: "https://x.com/messages/compose?recipient_id=1804742262758510592",
   },
-  bioIsPlaceholder: true,
+  bioIsPlaceholder: false,
   bio: [
-    "プロフィール準備中です。運営者の経歴や実績は、確認できた内容だけを、準備ができ次第ここに掲載します。",
+    "ズボラでも続く資産形成を発信するパパです。新NISAや日本株・米国株の長期・積立を中心に、手間をかけずに回す運用の仕組みや、AIで情報収集を時短するコツを発信しています。うまくいったことも失敗も正直に書きます。",
   ],
 } as const;
 
